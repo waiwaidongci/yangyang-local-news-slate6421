@@ -1,0 +1,25 @@
+@base = http://127.0.0.1:19407
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/publish-edition-rule
+Content-Type: application/json
+
+{
+  "edition": "station",
+  "revision": 1,
+  "districts": [
+    "north",
+    "south"
+  ],
+  "slots": 3,
+  "max_per_topic": 1,
+  "max_per_publisher": 1,
+  "min_districts": 2
+}

@@ -1,0 +1,161 @@
+[
+  {
+    "action": "publish-edition-rule",
+    "data": {
+      "edition": "station",
+      "revision": 1,
+      "districts": [
+        "north",
+        "south"
+      ],
+      "slots": 3,
+      "max_per_topic": 1,
+      "max_per_publisher": 1,
+      "min_districts": 2
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-story",
+    "data": {
+      "revision": 1,
+      "headline": "Library walk-in hours",
+      "district": "north",
+      "category": "library",
+      "publisher": "civic",
+      "cluster": "library-info",
+      "observed_at": "2026-12-03T09:00:00Z",
+      "expires_at": "2026-12-04T17:00:00Z",
+      "urgency": 4,
+      "confidence": 90,
+      "status": "ready",
+      "story_id": "library"
+    },
+    "expect": {
+      "status": "ready"
+    }
+  },
+  {
+    "action": "publish-story",
+    "data": {
+      "revision": 1,
+      "headline": "Library walk-in hours",
+      "district": "north",
+      "category": "library",
+      "publisher": "press",
+      "cluster": "library-info",
+      "observed_at": "2026-12-03T09:00:00Z",
+      "expires_at": "2026-12-04T17:00:00Z",
+      "urgency": 3,
+      "confidence": 90,
+      "status": "ready",
+      "story_id": "library-partner"
+    },
+    "expect": {
+      "status": "ready"
+    }
+  },
+  {
+    "action": "publish-story",
+    "data": {
+      "revision": 1,
+      "headline": "Growers set market stalls",
+      "district": "south",
+      "category": "market",
+      "publisher": "growers",
+      "cluster": "market",
+      "observed_at": "2026-12-03T09:00:00Z",
+      "expires_at": "2026-12-04T17:00:00Z",
+      "urgency": 2,
+      "confidence": 90,
+      "status": "ready",
+      "story_id": "produce"
+    },
+    "expect": {
+      "status": "ready"
+    }
+  },
+  {
+    "action": "preview-slate",
+    "data": {
+      "edition": "station",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "eligible_count": 3,
+      "unselected": {
+        "duplicate-story-cluster": 1
+      }
+    }
+  },
+  {
+    "action": "publish-slate",
+    "data": {
+      "edition": "station",
+      "as_of": "2026-12-03T10:00:00Z",
+      "version": 1,
+      "expected_rule_revision": 1
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "correct-story",
+    "data": {
+      "story_id": "library",
+      "revision": 2,
+      "status": "withdrawn",
+      "correction_note": "Opening notice was withdrawn."
+    },
+    "expect": {
+      "status": "withdrawn"
+    }
+  },
+  {
+    "action": "live-feed",
+    "data": {
+      "edition": "station",
+      "as_of": "2026-12-03T10:00:00Z"
+    },
+    "expect": {
+      "version": 1,
+      "removed": [
+        {
+          "story_id": "library",
+          "reason": "withdrawn"
+        }
+      ]
+    }
+  },
+  {
+    "action": "publish-slate",
+    "data": {
+      "edition": "station",
+      "as_of": "2026-12-03T10:00:00Z",
+      "version": 2,
+      "expected_rule_revision": 1
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "published-slot-diff",
+    "data": {
+      "edition": "station",
+      "from_version": 1,
+      "to_version": 2
+    },
+    "expect": {
+      "added_ids": [
+        "library-partner"
+      ],
+      "removed_ids": [
+        "library"
+      ]
+    }
+  }
+]
